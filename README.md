@@ -1,0 +1,35 @@
+# Voice Translator App
+
+This is a voice translator built using Flask and Google cloud API. It accepts an audio file from user 
+and a target language. First it converts the audio in text format in en-US using Speech-to-text, and 
+then it translates the entire transcript into targeted language.
+
+## Features:
+
+* @app.route("/voice_translator", methods=["POST"]):Takes audio and target language (form) as input and 
+  use url_speech_to_text and url_for_translation to convert audio to text and translate the text respectively.
+
+* config:
+1. encoding: To accept mp3 files
+2. sampleRateHertz: sampling rate of audio, here it's 30000
+3. languageCode: To convert the speech in English (en-US)
+4. Error Handlers: @app.errorhandler(400) and @app.errorhandler(404)
+5. load_dotenv(): To load google api key from .env file
+6. base64: To convert audio from a binary file into text format
+
+## Technologies uses:
+
+1. Flask
+2. Google cloud APIs
+
+### Voice Translation
+
+![alt text](images/endpoint.png)
+
+### Errors:
+ 
+When target language is missing 
+![alt text](images/target_language_missing.png)
+
+When audio is missing
+![alt text](images/Audio_missing.png)
