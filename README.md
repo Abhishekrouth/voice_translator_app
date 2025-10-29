@@ -1,9 +1,7 @@
 # Voice Translator App
 
-This is a voice translator built using Flask and Google cloud API. It accepts an audio file from user 
-and a target language. First it converts the audio in text format in en-US using Speech-to-text, it 
-translates the entire transcript into targeted language, and then generate a audio file of the translated 
-text in targeted langauge.
+This is a voice translator built using Flask, Google cloud API, gtts and Streamlit. It accepts an audio file from user 
+and a target language. First it converts the audio in text format in en-US using Speech-to-text, it translates the entire transcript into targeted language, and then generate a audio file of the translated text in targeted langauge.
 
 ## Features:
 
@@ -19,17 +17,26 @@ text in targeted langauge.
 6. base64: To convert audio from a binary file into text format
 
 * gtts(Google Text-to-Speech): Converts the translated text into audio file in the targeted language,
-and save the file in static/output folder with timestamps(%H%M%S) as filenames.
+and save the file in static/output folder with timestamps(%H%M%S) as filenames. I've kept the speed 
+of the voice fast and tld as co.in
+
+* Streamlit: It display the Original text, Translated text and saved file name (timestamp)
+  and an audio player (st.audio) which plays the generated audio in targeted language.
 
 ## Technologies uses:
 
 1. Flask
 2. Google cloud APIs
 3. gtts
+4. Streamlit
 
 ### Voice Translation
 
 ![alt text](images/endpoint.png)
+
+### Streamlit output
+
+![alt text](images/Streamlit_output.png)
 
 ### Errors:
  
@@ -38,3 +45,4 @@ When target language is missing
 
 When audio is missing
 ![alt text](images/Audio_missing.png)
+

@@ -76,7 +76,7 @@ def voice_translation():
     result_translation = response_translation.json()
     translated_text = result_translation["data"]["translations"][0]["translatedText"]
 
-    myobj = gTTS(text=translated_text, lang= target_language, slow=False)
+    myobj = gTTS(text=translated_text, lang= target_language, slow=False, tld = "co.in")
 
     timestamp = datetime.now().strftime("%H%M%S")
     output_directory = "static/output"
@@ -88,8 +88,9 @@ def voice_translation():
     return jsonify({
         "original_text": transcript,
         "translated_text": translated_text,
-        "target_language": target_language
-            })
+        "target_language": target_language,
+        "saved_file": filename
+              })
 
 if __name__ == "__main__":
     app.run(debug=True)
