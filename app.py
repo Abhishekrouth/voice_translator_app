@@ -3,6 +3,10 @@ import requests
 import base64
 import os
 from dotenv import load_dotenv
+import timestamp
+from datetime import datetime
+from gtts import gTTS
+import os
 
 app = Flask(__name__)
 
@@ -71,11 +75,20 @@ def voice_translation():
 
     result_translation = response_translation.json()
     translated_text = result_translation["data"]["translations"][0]["translatedText"]
+
+    myobj = gTTS(text=translated_text, lang= target_language, slow=False)
+
+    timestamp = datetime.now().strftime("%H%M%S")
+    output_directory = "static/output"
+    filename = timestamp + ".mp3"
+    output_path = os.path.join(output_directory, filename)
     
+    myobj.save(output_path)
+
     return jsonify({
-                "original_text": transcript,
-                "translated_text": translated_text,
-                "target_language": target_language
+        "original_text": transcript,
+        "translated_text": translated_text,
+        "target_language": target_language
             })
 
 if __name__ == "__main__":
